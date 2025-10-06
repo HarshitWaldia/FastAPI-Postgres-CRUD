@@ -18,6 +18,9 @@ def get_db():
     finally:
         db.close()
 
+@app.get("/")
+def home():
+    return {"Message: Welcome To FastAPI Tutorial"}
 
 @app.post("/create/", response_model=schemas.User, status_code=201)
 def create_user(user: schemas.Create, db: Session = Depends(get_db)):

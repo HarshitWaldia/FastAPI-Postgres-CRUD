@@ -1,17 +1,30 @@
 from sqlalchemy.orm import Session
+from fastapi import HTTPException
 
 from . import models, schemas
 
 #---READ USER FUNCTION---
 
 def get_user(db: Session, user_id: int):
-    return db.query(models.User).filter(models.User.id == user_id).first()
+    user= db.query(models.User).filter(models.User.id == user_id).first()
+    if user :
+        return user
+    else:
+        raise HTTPException(status_code=404,details="User Not Found")
 
 def get_user_by_email(db: Session, email: str):
-    return db.query(models.User).filter(models.User.email == email).first()
-
+    user= db.query(models.User).filter(models.User.email == email).first()
+    if user :
+        return user
+    else:
+        raise HTTPException(status_code=404,details="User Not Found")
+    
 def get_users(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.User).offset(skip).limit(limit).all()
+    user= db.query(models.User).offset(skip).limit(limit).all()
+    if user :
+        return user
+    else:
+        raise HTTPException(status_code=404,details="User Not Found")
 
 
 #---CREATE FUNCTION---
