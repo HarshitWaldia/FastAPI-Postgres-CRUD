@@ -104,7 +104,7 @@ Before you begin, ensure you have the following installed:
 
 8.  **Access API documentation:**
 
-    *   Swagger UI: [http://localhost:5432/docs](http://localhost:5432/docs)
+    *   Swagger UI: [http://localhost:8000/docs](http://localhost:5432/docs)
     
 
 ## 💡 **Contributing**
