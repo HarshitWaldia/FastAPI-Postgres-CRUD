@@ -98,7 +98,34 @@ Before you begin, ensure you have the following installed:
    ```
 8. **Access API documentation:**
 
+<<<<<<< HEAD
    * Swagger UI: [http://localhost:8000/docs](http://localhost:5432/docs)
+=======
+5.  **Update database connection URL:**
+
+    Modify `app/database.py` to set your database connection string:
+
+    ```python
+    SQLALCHEMY_DATABASE_URL = "postgresql://user:password@localhost/dbname"
+    ```
+
+6.  **Run database migrations:**
+
+    ```bash
+    alembic upgrade head
+    ```
+
+7.  **Start the FastAPI application:**
+
+    ```bash
+    uvicorn app.main:app --reload
+    ```
+
+8.  **Access API documentation:**
+
+    *   Swagger UI: [http://localhost:8000/docs](http://localhost:5432/docs)
+    
+>>>>>>> bb82b51ac1aa1f3983f9accab9d0a837cb1673c7
 
 ## 💡 **Contributing**
 
