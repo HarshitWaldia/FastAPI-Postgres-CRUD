@@ -84,7 +84,7 @@ Before you begin, ensure you have the following installed:
 
 5.  **Update database connection URL:**
 
-    Modify `app/config.py` to set your database connection string:
+    Modify `app/database.py` to set your database connection string:
 
     ```python
     SQLALCHEMY_DATABASE_URL = "postgresql://user:password@localhost/dbname"
