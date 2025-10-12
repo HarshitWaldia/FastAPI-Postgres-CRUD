@@ -38,20 +38,26 @@ def create_user(db: Session, user: schemas.Create):
 
 #---DELETE USER FUNCTION---
 
-def del_user(db: Session, user:models.User):
-    db.delete(user)
-    db.commit()
-
-    return user
+def del_user(db: Session, user_id: int):
+    user = db.query(models.User).filter(models.User.id == user_id).first()
+    if user:
+        db.delete(user)
+        db.commit()
+        return user
+    raise HTTPException(status_code=404, detail="User Not Found")
 
 
 #---UPDATE USER FUNCTION---
 
-def update_user(db:Session,user:models.User ,update:schemas.Update):
-    data=update.dict(exclude_unset=True)
-    for k,v in data.items():
-        setattr(user,k,v)
+def update_user(db: Session, user: models.User, update: schemas.Update):
+    data = update.model_dump(exclude_unset=True)
+    if "email" in data:
+        email_exists = db.query(models.User).filter(models.User.email == data["email"]).first()
+        if email_exists and email_exists.id != user.id:
+            raise HTTPException(status_code=400, detail="Email already registered.")
+    for key, value in data.items():
+        setattr(user, key, value)
+
     db.commit()
     db.refresh(user)
-
     return user
