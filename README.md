@@ -57,13 +57,13 @@ Before you begin, ensure you have the following installed:
 2.  **Create and activate a virtual environment:**
 
     ```bash
-    python -m venv venv
+    python -m venv myvenv
     ```
 
     *   **Windows:**
 
         ```bash
-        venv\Scripts\activate
+        myvenv\Scripts\activate
         ```
 
     *   **macOS/Linux:**
