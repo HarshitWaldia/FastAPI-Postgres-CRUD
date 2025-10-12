@@ -23,6 +23,7 @@ A starter project for building a robust and scalable **CRUD API** using **FastAP
 - **Swagger UI**: Interactive API documentation for easy testing and exploration.
 
 ## 📂 Project Structure
+
 ```bash
 FastAPI-Postgres-CRUD/
 ├── app/
@@ -37,75 +38,67 @@ FastAPI-Postgres-CRUD/
 └── README.md            # Project documentation
 
 ```
+
 ## 🛠️ Prerequisites
 
 Before you begin, ensure you have the following installed:
 
-*   Python 3.7 or higher
-*   PostgreSQL database
-*   pip (Python package installer)
+* Python 3.7 or higher
+* PostgreSQL database
+* pip (Python package installer)
 
 ## 📦 Installation
 
-1.  **Clone the repository:**
+1. **Clone the repository:**
 
-    ```bash
-    git clone https://github.com/HarshitWaldia/FastAPI-Postgres-CRUD.git
-    cd FastAPI-Postgres-CRUD
-    ```
+   ```bash
+   git clone https://github.com/HarshitWaldia/FastAPI-Postgres-CRUD.git
+   cd FastAPI-Postgres-CRUD
+   ```
+2. **Create and activate a virtual environment:**
 
-2.  **Create and activate a virtual environment:**
+   ```bash
+   python -m venv myvenv
+   ```
 
-    ```bash
-    python -m venv myvenv
-    ```
+   * **Windows:**
 
-    *   **Windows:**
+     ```bash
+     myvenv\Scripts\activate
+     ```
+   * **macOS/Linux:**
 
-        ```bash
-        myvenv\Scripts\activate
-        ```
+     ```bash
+     source venv/bin/activate
+     ```
+3. **Install dependencies:**
 
-    *   **macOS/Linux:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Configure PostgreSQL database:**
 
-        ```bash
-        source venv/bin/activate
-        ```
+   * Create a new database in PostgreSQL.
+5. **Update database connection URL:**
 
-3.  **Install dependencies:**
+   Modify `app/config.py` to set your database connection string:
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+   ```python
+   SQLALCHEMY_DATABASE_URL = "postgresql://user:password@localhost/dbname"
+   ```
+6. **Run database migrations:**
 
-4.  **Configure PostgreSQL database:**
+   ```bash
+   alembic upgrade head
+   ```
+7. **Start the FastAPI application:**
 
-    *   Create a new database in PostgreSQL.
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+8. **Access API documentation:**
 
-5.  **Update database connection URL:**
-
-    Modify `app/config.py` to set your database connection string:
-
-    ```python
-    SQLALCHEMY_DATABASE_URL = "postgresql://user:password@localhost/dbname"
-    ```
-
-6.  **Run database migrations:**
-
-    ```bash
-    alembic upgrade head
-    ```
-
-7.  **Start the FastAPI application:**
-
-    ```bash
-    uvicorn app.main:app --reload
-    ```
-
-8.  **Access API documentation:**
-
-    *   Swagger UI: [http://localhost:8000/docs](http://localhost:5432/docs)
-    
+   * Swagger UI: [http://localhost:8000/docs](http://localhost:5432/docs)
 
 ## 💡 **Contributing**
 

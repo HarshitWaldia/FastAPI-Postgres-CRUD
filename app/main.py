@@ -24,13 +24,10 @@ def home():
 
 @app.post("/create/", response_model=schemas.User, status_code=201)
 def create_user(user: schemas.Create, db: Session = Depends(get_db)):
-    # Check if a user with this email already exists
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
-    # Create the user
     return crud.create_user(db=db, user=user)
-
 
 @app.get("/view/", response_model=List[schemas.User])
 def read_users(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):

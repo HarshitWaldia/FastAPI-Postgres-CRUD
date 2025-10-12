@@ -1,18 +1,21 @@
 from pydantic import EmailStr, BaseModel
-from datetime import datetime
 from typing import Optional
 
 class UserBase(BaseModel):
-    name:str
+    name: str
     email: EmailStr
+
 class Create(UserBase):
-    ...
+    pass
+
 class Update(UserBase):
-    name:Optional[str]=None
-    email:Optional[EmailStr]=None
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+
 class Delete(UserBase):
-    ...
+    pass
+
 class User(UserBase):
-    id : int
-    class config:
-        orm_mode=True
+    id: int 
+    class Config:
+        orm_mode = True

@@ -10,32 +10,31 @@ def get_user(db: Session, user_id: int):
     if user :
         return user
     else:
-        raise HTTPException(status_code=404,details="User Not Found")
+        raise HTTPException(status_code=404,detail="User Not Found")
 
 def get_user_by_email(db: Session, email: str):
-    user= db.query(models.User).filter(models.User.email == email).first()
-    if user :
-        return user
-    else:
-        raise HTTPException(status_code=404,details="User Not Found")
+    return db.query(models.User).filter(models.User.email == email).first()
+
     
 def get_users(db: Session, skip: int = 0, limit: int = 100):
-    user= db.query(models.User).offset(skip).limit(limit).all()
-    if user :
-        return user
-    else:
-        raise HTTPException(status_code=404,details="User Not Found")
+    return db.query(models.User).offset(skip).limit(limit).all()
+    # if user :
+    #     return user
+    # else:
+    #     raise HTTPException(status_code=404,detail="User Not Found")
 
 
 #---CREATE FUNCTION---
 
 def create_user(db: Session, user: schemas.Create):
     db_user = models.User(name=user.name, email=user.email)
+
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
     
     return db_user
+
 
 #---DELETE USER FUNCTION---
 
